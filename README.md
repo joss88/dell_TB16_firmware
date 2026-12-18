@@ -61,6 +61,10 @@ macOS 27.0.1 (26A434), restoring HDMI and USB. The private Thunderbolt interface
 is restricted to that build. MST writing is experimental; ASMedia, TI and EC
 updates are not implemented.
 
+A separate [MacBook Air M4 test](tools/macos/README.md#macbook-air-m4-cable-only)
+confirmed a cable-only update using a locally adapted tool. That result does
+not extend the build support of the unmodified updater to the M4 test setup.
+
 ## Pre-flight checklist
 Before flashing, verify all of the following:
 - Host laptop has Thunderbolt 3/4 support enabled in BIOS/UEFI
