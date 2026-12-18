@@ -105,6 +105,21 @@ the dock update alone would have sufficed.
 Charging worked before updating. Ethernet, audio and sleep/wake remain
 untested. [Validation data](validation/m5-tb16.json) includes backup hashes.
 
+### MacBook Air M4: cable only
+
+On December 17, 2026, a locally adapted tool updated the Dell TB16 Thunderbolt
+cable controller **B051** from NVM **16.00 to 26.06** on a MacBook Air M4 running
+macOS 27.2.1 (26B131). After a power cycle, two reads of the active bank were
+identical, and the first 217,088 bytes matched the programmed payload exactly.
+System Information showed cable firmware 26.26 and a 40 Gb/s Thunderbolt link.
+The user confirmed HDMI output; the HP 527sh was detected at 1920 × 1080/100 Hz.
+
+The TB16 dock controller **B054 was not flashed** in this test. It remained at
+NVM 27.00 (displayed as 27.27), and macOS still reported
+`Dell Thunderbolt Dock - Unsupported`. This was a single cable validation
+with the locally adapted tool, not validation of the unmodified upstream
+updater on this macOS build. Rollback was not tested. See the [M4 test report](validation/m4-tb16-b051.md).
+
 ## Experimental MST support
 
 The IOI2C backend supports VMM3320 (DP/VGA) and VMM3330 (mDP/HDMI) with board
